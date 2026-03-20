@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Image Detector</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            text-align: center;
+            margin: 0;
+        }
+
+        .container {
+            margin-top: 60px;
+        }
+
+        h1 {
+            font-size: 42px;
+        }
+
+        .upload-box {
+            border: 2px dashed white;
+            padding: 30px;
+            margin: 20px auto;
+            width: 300px;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .upload-box:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        input[type="file"] {
+            display: none;
+        }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            background: white;
+            color: black;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background: #ddd;
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 10px;
+            display: inline-block;
+        }
+
+        img {
+            margin-top: 15px;
+            border-radius: 10px;
+            max-width: 300px;
+        }
+
+        .loader {
+            display: none;
+            margin-top: 20px;
+            font-size: 18px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🤖 AI Image Detector</h1>
+
+    <form id="form" action="/predict" method="post" enctype="multipart/form-data">
+        
+        <label class="upload-box">
+            Drag & Drop or Click to Upload
+            <input type="file" name="image" id="fileInput" required>
+        </label>
+
+        <br>
+        <button type="submit">Analyze Image</button>
+    </form>
+
+    <div class="loader" id="loader">
+        ⏳ AI is analyzing your image...
+    </div>
+
+    <img id="preview" />
+
+    {% if prediction %}
+    <div class="result">
+        <h2>{{ prediction }}</h2>
+        <h3>Confidence: {{ confidence }}%</h3>
+        <img src="{{ image_path }}">
+    </div>
+    {% endif %}
+</div>
+
+<script>
+    const fileInput = document.getElementById("fileInput");
+    const preview = document.getElementById("preview");
+    const loader = document.getElementById("loader");
+    const form = document.getElementById("form");
+
+    fileInput.onchange = function () {
+        const file = fileInput.files[0];
+        preview.src = URL.createObjectURL(file);
+        preview.style.display = "block";
+    };
+
+    form.onsubmit = function () {
+        loader.style.display = "block";
+    };
+</script>
+
+</body>
+</html>
