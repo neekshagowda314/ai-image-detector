@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Detector</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #1f1c2c, #928dab);
+            color: white;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px 50px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+        }
+
+        .hero {
+            text-align: center;
+            margin-top: 100px;
+        }
+
+        .hero h1 {
+            font-size: 50px;
+        }
+
+        .hero p {
+            font-size: 20px;
+            opacity: 0.8;
+        }
+
+        .btn {
+            margin-top: 20px;
+            padding: 12px 25px;
+            border-radius: 8px;
+            background: linear-gradient(45deg, #ff6ec4, #7873f5);
+            border: none;
+            color: white;
+            cursor: pointer;
+        }
+
+        .features {
+            display: flex;
+            justify-content: center;
+            margin-top: 80px;
+            gap: 30px;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 15px;
+            width: 200px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<nav>
+    <h2>AI Detector</h2>
+    <div>
+        <a href="/">Home</a>
+        <a href="/app">Try Now</a>
+    </div>
+</nav>
+
+<div class="hero">
+    <h1>Detect AI Generated Images</h1>
+    <p>Upload an image and instantly know if it’s AI or real</p>
+    <a href="/app"><button class="btn">Try Now</button></a>
+</div>
+
+<div class="features">
+    <div class="card">
+        <h3>⚡ Fast</h3>
+        <p>Instant analysis</p>
+    </div>
+
+    <div class="card">
+        <h3>🧠 Smart</h3>
+        <p>AI-powered detection</p>
+    </div>
+
+    <div class="card">
+        <h3>🔍 Explainable</h3>
+        <p>See why it's AI</p>
+    </div>
+</div>
+
+</body>
+</html>
